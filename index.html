@@ -10,7 +10,7 @@ button{cursor:pointer;font-weight:600}.w{width:100%;text-align:left;margin:4px 0
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--n)}nav button{flex:1;border:0;border-radius:0;background:none;color:#fff;font-size:12px;padding:8px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #889;padding:5px}svg,iframe,canvas{width:100%;border-radius:10px}.ok{border-color:var(--g);background:var(--g);color:#fff}.no{border-color:#c22;background:#c22;color:#fff}mark{background:var(--y)}
 @media print{header,nav,.np{display:none}}
-</style></head><body><header><button onclick="go('home')">🏠</button><b>Kirana Belajar Las Listrik</b><button onclick="S.dark=!S.dark;save();theme()">🌓</button></header><main id="m"></main>
+</style></head><body><header><button onclick="go('home')">🏠</button><b>Kirana Belajar Las Listrik</b><button onclick="go('find')">🔍</button><button onclick="S.dark=!S.dark;save();theme()">🌓</button></header><main id="m"></main>
 <nav></nav><script>
 const $=s=>document.querySelector(s),m=$('#m');let S={done:{},scores:[],last:'',name:'',target:2,day:{},pass:70,vid:{},dark:false};
 try{Object.assign(S,JSON.parse(localStorage.kirlas||'{}'))}catch(e){}
@@ -157,7 +157,7 @@ kamus(){H('Kamus istilah',`<input placeholder="🔎 Cari istilah" oninput="for(c
 kuis(){H('Kuis dan ujian',[...Object.keys(Q),'Ujian Akhir'].map(k=>btn(k,`start('${k}')`)).join('')+`<p>Nilai lulus: <input type="number" min="0" max="100" value="${S.pass}" onchange="S.pass=+this.value;save()"></p><div class="c">Riwayat<br>${S.scores.slice(-10).reverse().map(s=>`${s.d} ${s.k}: ${s.n}`).join('<br>')||'Belum ada nilai.'}</div>`)},
 profil(){const b=k=>Math.max(0,...S.scores.filter(s=>s.k==k).map(s=>s.n)),n=Object.keys(S.done).length;H('Profil',`Nama<br><input value="${esc(S.name)}" onchange="S.name=this.value;save()"><p>Target materi per hari <input type="number" min="1" value="${S.target}" onchange="S.target=+this.value;save()"></p><div class="c">Materi selesai: ${n}/${L().length}<br>Kuis dikerjakan: ${S.scores.length}<br>Nilai ujian terbaik: ${b('Ujian Akhir')}</div><div class="c">Pencapaian<br>${[[n>=1,'Langkah pertama'],[n>=20,'Rajin belajar'],[L().filter(x=>x.c=='K3').every(x=>S.done[x.id]),'Sadar K3'],[b('Ujian Akhir')>=S.pass&&S.scores.some(s=>s.k=='Ujian Akhir'),'Lulus ujian']].map(([o,t])=>(o?'🏆 ':'🔒 ')+t).join('<br>')}</div>`+btn('🎓 Sertifikat',"go('cert')"))},
 cert(){const n=L().filter(x=>S.done[x.id]).length,e=S.scores.filter(s=>s.k=='Ujian Akhir'&&s.n>=S.pass).pop();if(!e||!S.name||n<L().length)return H('Sertifikat belum terbuka',`<p>Syarat: isi nama di Profil (${S.name?'✅':'belum'}), selesaikan semua materi (${n}/${L().length}), lulus Ujian Akhir (${e?'✅':'belum'}).</p>`);H('Sertifikat',`<div class="c" style="border:6px double var(--o);text-align:center"><h3>SERTIFIKAT BELAJAR INTERNAL</h3><h2>${esc(S.name)}</h2><p>menyelesaikan seluruh materi Kirana Belajar Las Listrik: ${Object.keys(M).join(', ')}.</p><p>Nilai ${e.n}<br>${e.d}<br>No. ${e.no}</p><small>Bukan sertifikat kompetensi resmi BNSP atau lembaga sertifikasi profesi.</small></div><button class="np" onclick="print()">Cetak / simpan PDF</button>`)}};
-const menu=()=>`<div class="grid">${Object.entries(M).map(([c,[i]])=>`<button onclick="go('cat','${c}')">${i}<br>${c}</button>`).join('')}${[['sim','🕹️','Simulator'],['guru','👩‍🏫','Guru Kirana'],['kuis','📝','Kuis'],['cert','🎓','Sertifikat'],['kamus','📖','Kamus'],['profil','📊','Progres'],['sync','☁️','Sinkron GitHub'],['bahan','🧮','Hitung Bahan'],['jurnal','📷','Jurnal Latihan'],['ceklis','✅','Ceklis K3'],['info','ℹ️','Informasi']].map(([p,i,n])=>`<button onclick="go('${p}')">${i}<br>${n}</button>`).join('')}</div>`;
+const menu=()=>`<div class="grid">${Object.entries(M).map(([c,[i]])=>`<button onclick="go('cat','${c}')">${i}<br>${c}</button>`).join('')}${[['sim','🕹️','Simulator'],['guru','👩‍🏫','Guru Kirana'],['kuis','📝','Kuis'],['cert','🎓','Sertifikat'],['kamus','📖','Kamus'],['profil','📊','Progres'],['sync','☁️','Sinkron GitHub'],['bahan','🧮','Hitung Bahan'],['jurnal','📷','Jurnal Latihan'],['ceklis','✅','Ceklis K3'],['find','🔍','Pencarian'],['situs','🌐','Situs Las'],['bagi','📤','Bagikan'],['info','ℹ️','Informasi']].map(([p,i,n])=>`<button onclick="go('${p}')">${i}<br>${n}</button>`).join('')}</div>`;
 function done(id){if(!S.done[id]){S.done[id]=1;S.day[today()]=(S.day[today()]||0)+1;save()}go('les',id)}
 function vid(id){const v=$('#yt').value.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);if(!v&&$('#yt').value)return alert('Tautan YouTube tidak dikenali.');S.vid[id]=v?v[1]:'';save();go('les',id)}
 function say(){const s=speechSynthesis;if(!window.SpeechSynthesisUtterance||!s)return alert('Suara tidak tersedia di browser ini.');if(s.paused&&s.speaking)return s.resume();s.cancel();const el=[...document.querySelectorAll('#tx .s,#m>p,#m>ol li')];el.forEach(e=>{const u=new SpeechSynthesisUtterance(e.innerText);u.lang='id-ID';u.volume=+$('#vol').value;u.onstart=()=>e.innerHTML=`<mark>${e.innerHTML}</mark>`;u.onend=()=>{const k=e.querySelector('mark');k&&k.replaceWith(...k.childNodes)};s.speak(u)})}
@@ -182,11 +182,11 @@ M['Info Tambahan']=['💡',[
 const C={'Dasar Las':'Pahami konsep dulu sebelum praktik.','Peralatan':'Periksa alat sebelum dipakai; yang rusak jangan digunakan.','K3':'Bila ragu soal keselamatan, hentikan pekerjaan dan tanya instruktur.','Elektroda':'Data pada kemasan pabrikan diutamakan.','Ampere':'Angka hanya titik awal; coba di pelat sisa.','Teknik':'Latih satu posisi sampai stabil sebelum pindah.','Latihan Jalur':'Foto hasil latihan untuk melihat kemajuan.','Sambungan':'Persiapan dan celah yang baik menentukan hasil.','Cacat Las':'Sambungan penting harus diperiksa tenaga berwenang.','Proyek':'Hitung bahan dan lebihkan sedikit untuk potongan.','Info Tambahan':'Ketentuan dapat berbeda menurut bahan, prosedur, dan produsen.'};
 S.note=S.note||{};
 const L0=P.les;P.les=id=>{L0(id);const c=L().find(x=>x.id==id).c;m.insertAdjacentHTML('beforeend',`<div class="c"><b>📌 Catatan penting:</b> ${C[c]}<br><br><b>📝 Catatan saya</b><textarea id="nt" rows="3" style="width:100%;font:inherit" placeholder="Tulis catatan Anda, tersimpan otomatis" oninput="S.note['${id}']={t:this.value,at:Date.now()};save()">${esc((S.note[id]||{}).t||'')}</textarea></div>`)};
-P.info=()=>H('Informasi',`<div class="c"><b>Kirana Belajar Las Listrik</b><br>Dibuat oleh KIRANA CANTIK<br>Versi 01</div><div class="c">Kritik dan saran via WhatsApp<br><a href="https://wa.me/6285604987866?text=${encodeURIComponent('Halo Kirana Cantik, kritik dan saran untuk Kirana Belajar Las Listrik: ')}" target="_blank" rel="noopener"><button>💬 085604987866</button></a></div><div class="c"><b>Cara pakai</b><br>1. Isi nama di Progres.<br>2. Baca materi, tulis catatan, tandai selesai.<br>3. Kerjakan kuis dan Ujian Akhir.<br>4. Buka Sertifikat.</div><div class="c"><b>Tanya cepat</b><br>Perlu internet? Hanya untuk video, WhatsApp, dan sinkron.<br>Data hilang? Bisa terjadi bila data browser dihapus; sinkronkan secara berkala.</div><div class="c">Aplikasi untuk edukasi, bukan pengganti pelatihan dan bimbingan instruktur.</div>`);
+P.info=()=>H('Informasi',`<div class="c"><b>Kirana Belajar Las Listrik</b><button onclick="go('find')">🔍</button><br>Dibuat oleh KIRANA CANTIK<br>Versi 01</div><div class="c">Kritik dan saran via WhatsApp<br><a href="https://wa.me/6285604987866?text=${encodeURIComponent('Halo Kirana Cantik, kritik dan saran untuk Kirana Belajar Las Listrik: ')}" target="_blank" rel="noopener"><button>💬 085604987866</button></a></div><div class="c"><b>Cara pakai</b><br>1. Isi nama di Progres.<br>2. Baca materi, tulis catatan, tandai selesai.<br>3. Kerjakan kuis dan Ujian Akhir.<br>4. Buka Sertifikat.</div><div class="c"><b>Tanya cepat</b><br>Perlu internet? Hanya untuk video, WhatsApp, dan sinkron.<br>Data hilang? Bisa terjadi bila data browser dihapus; sinkronkan secara berkala.</div><div class="c">Aplikasi untuk edukasi, bukan pengganti pelatihan dan bimbingan instruktur.</div>`);
 const gh=()=>{try{return JSON.parse(localStorage.kirgh||'{}')}catch(e){return{}}};
-P.sync=()=>{const g=gh();H('Sinkron GitHub',`<div class="c">1. Di GitHub, buat repo <b>private</b>, misalnya <i>data-las</i>, centang "Add a README".<br>2. Settings › Developer settings › Fine-grained tokens. Pilih hanya repo itu, izin <b>Contents: Read and write</b>.<br>3. Isi di bawah, tekan Sinkron. Di HP lain isi sama, lalu Sinkron.</div><p>Repo (nama-akun/nama-repo)<input id="gr" style="width:100%" value="${esc(g.r||'')}">Token<input id="gt" type="password" style="width:100%" value="${esc(g.t||'')}"></p>${btn('🔄 Sinkron sekarang','sync()')+btn('Hapus token dari HP ini',"delete localStorage.kirgh;go('sync')")}<div class="c" id="st">${S.synced?'Terakhir: '+S.synced:'Belum pernah sinkron.'}</div><p>Token seperti kata sandi: jangan dibagikan dan jangan ditulis di dalam file aplikasi. Satu repo untuk satu pengguna.</p>`)};
+P.sync=()=>{const g=gh();H('Sinkron GitHub',`<div class="c">⚠️ Repo ini <b>publik</b>: nama, nilai, catatan, dan jurnal bisa dibaca siapa saja. Jangan tulis data pribadi.</div><div class="c"><b>Ambil data:</b> kosongkan token.<br><b>Simpan data:</b> isi token GitHub (Fine-grained, hanya repo ini, izin Contents: Read and write).</div><p>Repo<input id="gr" style="width:100%" value="${esc(g.r||'princess-kirana/BELAJAR-LAS-LISTRIK')}">Token (hanya pemilik repo)<input id="gt" type="password" style="width:100%" value="${esc(g.t||'')}"></p>${btn('🔄 Sinkron sekarang','sync()')+btn('Hapus token dari HP ini',"delete localStorage.kirgh;go('sync')")}<div class="c" id="st">${S.synced?'Terakhir: '+S.synced:'Belum pernah sinkron.'}</div>`)};
 function merge(r){const J=new Map((r.jur||[]).map(x=>[x.id,x]));for(const x of S.jur||[]){const y=J.get(x.id);if(!y||!y.del)J.set(x.id,x)}S.jur=[...J.values()].sort((a,b)=>a.id-b.id);Object.assign(S.done,r.done);const k=s=>s.no;S.scores=[...new Map([...(r.scores||[]),...S.scores].map(s=>[k(s),s])).values()].sort((a,b)=>parseInt(a.no.slice(4),36)-parseInt(b.no.slice(4),36));for(const[i,n]of Object.entries(r.note||{}))if(!S.note[i]||n.at>S.note[i].at)S.note[i]=n;S.vid={...r.vid,...S.vid};for(const[d,n]of Object.entries(r.day||{}))S.day[d]=Math.max(n,S.day[d]||0);S.name=S.name||r.name||'';S.last=S.last||r.last||''}
-async function sync(){const r=$('#gr').value.trim(),t=$('#gt').value.trim(),st=x=>{const e=$('#st');if(e)e.textContent=x};if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!t)return st('Isi repo (akun/repo) dan token.');localStorage.kirgh=JSON.stringify({r,t});st('Menyinkronkan…');const u=`https://api.github.com/repos/${r}/contents/kirana-las-data.json`,hd={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};try{let res=await fetch(u,{headers:hd,cache:'no-store'}),sha;if(res.ok){const j=await res.json();sha=j.sha;merge(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))}else if(res.status!=404)throw res.status;const bytes=new TextEncoder().encode(JSON.stringify(S));let b='';bytes.forEach(x=>b+=String.fromCharCode(x));res=await fetch(u,{method:'PUT',headers:hd,body:JSON.stringify({message:'Simpan data Kirana Las',content:btoa(b),sha})});if(!res.ok)throw res.status;S.synced=new Date().toLocaleString('id-ID');save();theme();st('✅ Berhasil: '+S.synced)}catch(e){st('Gagal ('+(e.message||e)+'). Cek internet, nama repo, izin token.')}}
+async function sync(){const r=$('#gr').value.trim(),t=$('#gt').value.trim(),st=x=>{const e=$('#st');if(e)e.textContent=x};if(!/^[\w.-]+\/[\w.-]+$/.test(r))return st('Isi repo dengan format akun/repo.');localStorage.kirgh=JSON.stringify({r,t});st('Menyinkronkan…');const u=`https://api.github.com/repos/${r}/contents/kirana-las-data.json`,hd={Accept:'application/vnd.github+json',...(t&&{Authorization:'Bearer '+t})};try{let res=await fetch(u,{headers:hd,cache:'no-store'}),sha;if(res.ok){const j=await res.json();sha=j.sha;merge(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))}else if(res.status!=404)throw res.status;if(!t){if(!sha)return st('Belum ada data tersimpan di repo.');save();theme();return st('✅ Data diambil. Untuk menyimpan, isi token.')}const bytes=new TextEncoder().encode(JSON.stringify(S));let b='';bytes.forEach(x=>b+=String.fromCharCode(x));res=await fetch(u,{method:'PUT',headers:hd,body:JSON.stringify({message:'Simpan data Kirana Las',content:btoa(b),sha})});if(!res.ok)throw res.status;S.synced=new Date().toLocaleString('id-ID');save();theme();st('✅ Berhasil: '+S.synced)}catch(e){st('Gagal ('+(e.message||e)+'). Cek internet, nama repo, izin token.')}}
 
 S.jur=S.jur||[];
 /* gambar disimpan di IndexedDB agar tidak memenuhi localStorage */
@@ -224,5 +224,74 @@ function tambahJ(){const a=$('#ja').value,c=$('#jc').value.trim();if(!a&&!c)retu
 function hapusJ(id){if(!confirm('Hapus catatan latihan ini?'))return;const x=S.jur.find(x=>x.id==id);x.del=1;x.a=x.c='';save();idb('readwrite',s=>s.delete('j'+id)).catch(()=>{});go('jurnal')}
 P.ceklis=()=>{const a=['Helm las dan filter utuh','Sarung tangan, apron, sepatu kering dipakai','Kabel dan holder tidak terkelupas','Klem massa terpasang kuat','Lantai dan pakaian kering','Bahan mudah terbakar disingkirkan','APAR tersedia','Ventilasi berjalan','Orang sekitar terlindung dari sinar las'];H('Ceklis K3 sebelum praktik',a.map(t=>`<label class="c" style="display:block"><input type="checkbox" class="ck" onchange="cek()"> ${t}</label>`).join('')+'<div class="c" id="hc">Centang setelah benar-benar diperiksa.</div>')};
 function cek(){const a=[...document.querySelectorAll('.ck')],n=a.filter(x=>x.checked).length;$('#hc').textContent=n==a.length?'✅ Lengkap. Mulai praktik bersama instruktur.':`⚠️ ${a.length-n} belum diperiksa. Jangan mulai dulu.`}
+
+const APP='https://princess-kirana.github.io/BELAJAR-LAS-LISTRIK/';
+P.find=()=>{H('Pencarian',`<input id="cr" placeholder="Cari materi, menu, atau istilah" style="width:100%" oninput="temu(this.value)"><div id="hr"></div>`);temu('')};
+function temu(q){q=q.trim().toLowerCase();if(!q){$('#hr').innerHTML='<p>Contoh: porosity, helm, E7018, sertifikat.</p>';return}const t=document.createElement('div');t.innerHTML=menu();const r=[...t.querySelectorAll('button')].filter(b=>b.textContent.toLowerCase().includes(q)).map(b=>btn(b.innerHTML,b.getAttribute('onclick')));L().filter(x=>(x.c+' '+x.t.join(' ')).toLowerCase().includes(q)).forEach(x=>r.push(btn(`${x.t[0]} <small>(${x.c})</small>`,`go('les','${x.id}')`)));G.filter(g=>g.toLowerCase().includes(q)).forEach(g=>r.push(`<div class="c">📖 ${g.replace(':',': ')}</div>`));$('#hr').innerHTML=r.join('')||'<p>Tidak ditemukan. Coba kata lain.</p>'}
+const tautan=(u,n,d)=>`<div class="c"><a href="${u}" target="_blank" rel="noopener" style="color:var(--p);font-weight:700">${n}</a><br>${d}</div>`;
+P.situs=()=>H('Rekomendasi situs las','<p>Butuh internet. Isi situs bisa berubah.</p><h3>Belajar</h3>'+tautan('https://www.weldingtipsandtricks.com','Welding Tips and Tricks','Video teknik las (Inggris).')+tautan('https://www.youtube.com/@weldingtipsandtricks','YouTube Welding Tips and Tricks','Kawah las terlihat jelas (Inggris).')+tautan('https://lincolnelectric.com/en/Welding-and-Cutting-Resource-Center','Lincoln Electric Resource Center','Panduan teknik dan keselamatan (Inggris).')+tautan('https://skillhub.kemnaker.go.id','SkillHub Kemnaker','Cari pelatihan kerja di Indonesia.')+tautan('https://bnsp.go.id','BNSP','Informasi sertifikasi kompetensi.')+'<h3>Belanja alat</h3>'+tautan('https://www.tokopedia.com/search?q=mesin+las+inverter','Tokopedia','Cari mesin las inverter.')+tautan('https://shopee.co.id/search?keyword=helm%20las','Shopee','Cari helm las.')+'<p>Cek ulasan, garansi, dan daya listrik sebelum membeli. Aplikasi ini tidak bekerja sama dengan toko atau situs tersebut.</p>');
+P.bagi=()=>H('Bagikan aplikasi',`<div class="c">Ajak teman belajar las bersama Kirana.<br><small>${APP}</small></div><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Yuk belajar las listrik dengan Kirana! '+APP)}"><button class="w ok">💬 Bagikan via WhatsApp</button></a>${btn('🔗 Salin tautan','salin()')}`);
+function salin(){navigator.clipboard?navigator.clipboard.writeText(APP).then(()=>alert('Tautan disalin.'),()=>prompt('Salin tautan:',APP)):prompt('Salin tautan:',APP)}
+const T2={Pemula:`SMAW memakai elektroda~Terbungkus fluks~Tungsten~Kawat gulung~Selaput pelindung
+Jalur balik arus melalui~Kabel massa~Selang gas~Holder saja~Rangkaian tertutup
+Menyalakan busur dengan~Gores atau ketuk~Meniup~Korek api~Sentuhan singkat
+Cekungan di ujung jalur~Kawah~Kampuh~Akar~Isi sebelum angkat
+Logam yang disambung~Logam induk~Terak~Fluks~Base metal
+Bahan las rangka umum~Baja karbon~Kayu~Plastik~Dapat dilas SMAW
+Arti MMA~Manual Metal Arc~Mesin Modern Arus~Metal Mig Argon~Nama lain SMAW
+Sambungan permanen~Las~Jepitan~Tali~Logam menyatu
+Hasil inverter SMAW~Arus DC stabil~Gas argon~Api~Umumnya DC
+Sebelum praktik~Pakai APD~Langsung las~Lepas massa~Keselamatan dulu`,
+Peralatan:`Helm auto darkening~Filter gelap otomatis~Tidak punya filter~Untuk kaki~Tetap cek rating
+Apron terbuat dari~Kulit~Plastik~Kertas~Tahan percikan
+Pelindung mata saat buang terak~Kacamata bening~Tidak perlu~Kacamata renang~Serpihan terak tajam
+Disambung ke benda kerja~Klem massa~Selang air~Meteran~Jalur balik
+Alat ukur panjang~Meteran~Ragum~Palu~Ukur dua kali
+Alat memotong besi~Gerinda potong~Sikat~Siku~Pakai pelindung
+Batu potong untuk mengasah~Tidak boleh~Boleh~Dianjurkan~Bisa pecah
+Kabel terlalu kecil~Panas~Lebih dingin~Makin aman~Hambatan besar
+Saat istirahat holder~Diletakkan terisolasi~Di atas benda kerja~Digenggam basah~Cegah busur liar
+Alas kaki~Sepatu safety~Sandal jepit~Tanpa alas~Lindungi dari benda jatuh`,
+Elektroda:`E pada E6013~Elektroda~Energi~Email~Electrode
+70 pada E7018~70.000 psi~70 ampere~70 mm~Kekuatan tarik
+Kawat inti berfungsi~Logam pengisi~Isolasi~Pendingin~Ikut mencair
+Fluks terbakar menghasilkan~Gas dan terak~Air~Oli~Melindungi kawah
+E7018 lembap berisiko~Porosity dan retak~Lebih kuat~Tanpa asap~Hidrogen
+Membuang puntung~Wadah logam~Lantai~Saku~Masih panas
+E6013 cocok untuk~Pelat tipis~Akar pipa kritis~Aluminium~Busur lembut
+Selulosa memberi~Penetrasi dalam~Tanpa asap~Terak tebal sekali~Ciri E6010
+Elektroda stainless untuk~Baja tahan karat~Kayu~Tembaga murni~Sesuaikan bahan
+Info arus ada di~Kemasan~Kabel~Helm~Data pabrikan`,
+Ampere:`Penetrasi terutama naik bila~Arus naik~Arus turun~Helm gelap~Panas bertambah
+Percikan berlebih karena~Arus tinggi~Arus nol~Pelat bersih~Panas berlebih
+Jalur menumpuk tinggi~Arus rendah~Arus tinggi~Sikat tumpul~Logam kurang cair
+Elektroda memerah~Arus terlalu tinggi~Arus rendah~Lembap saja~Kawat terlalu panas
+Duty cycle tinggi berarti~Bisa mengelas lebih lama~Lebih berat~Arus nol~Pada arus tertentu
+Posisi vertikal arus~Cenderung lebih rendah~Dua kali lipat~Selalu maksimum~Kawah mudah jatuh
+E6013 2,6 mm sekitar~60–100 A~10–20 A~200–250 A~Rentang umum
+E7018 3,2 mm sekitar~90–140 A~30–50 A~220–280 A~Rentang umum
+AC berarti arus~Bolak-balik~Searah~Tanpa arus~Alternating current
+Naik diameter tanpa naik arus~Busur sulit stabil~Bolong~Tidak berpengaruh~Arus kurang`,
+'Teknik Las':`2F adalah~Fillet horizontal~Groove vertikal~Atas kepala~2 horizontal
+G pada 1G~Groove~Gas~Gerinda~Alur
+Sudut fillet terhadap pelat~Sekitar 45°~0°~90° ke satu sisi~Panas merata
+Busur terlalu panjang~Percikan dan pori~Lebih rapi~Lengket~Pelindung lemah
+Menyambung jalur dimulai~Di depan kawah lalu mundur~Jauh dari kawah~Di meja~Kawah terisi
+Yang diamati saat mengelas~Kolam las~Gagang~Mesin~Menentukan bentuk
+Urutan berselang mengurangi~Distorsi~Listrik~Terak~Panas merata
+Root pass adalah~Jalur akar~Jalur penutup~Pembersihan~Lapisan pertama
+Capping adalah~Jalur penutup~Jalur akar~Tack~Lapisan terakhir
+Vertikal turun pada pelat tebal~Berisiko kurang fusi~Paling kuat~Wajib~Terak mendahului`,
+K3:`Arc eye disebabkan~Sinar UV~Suara~Debu kayu~Radiasi busur
+Nomor darurat umum~112~000~12345~Layanan darurat Indonesia
+Las di ruang sempit~Butuh izin dan ventilasi~Bebas~Tutup pintu~Risiko sesak
+Galvanis menghasilkan asap~Seng berbahaya~Oksigen~Wangi aman~Metal fume fever
+Sarung tangan basah~Ganti~Pakai terus~Peras lalu pakai~Menghantar listrik
+Celana sebaiknya~Menutup sepatu tanpa lipatan~Digulung~Pendek~Percikan tersangkut
+Korek api di saku~Dikeluarkan~Disimpan~Dipakai~Bisa meledak
+Setelah selesai~Matikan mesin dan cek bara~Tinggalkan~Siram mesin~Cegah kebakaran
+Tirai las untuk~Melindungi orang sekitar~Hiasan~Mendinginkan~Halangi sinar
+Tabung gas disimpan~Tegak dan diikat~Rebah dekat api~Dipanaskan~Cegah jatuh`};
+for(const k in T2)Q[k]+='\n'+T2[k];
 $('nav').innerHTML=[['home','🏠','Beranda'],['materi','📚','Materi'],['sim','🕹️','Simulator'],['kuis','📝','Kuis'],['profil','👤','Profil']].map(([p,i,n])=>`<button onclick="go('${p}')">${i}<br>${n}</button>`).join('');theme();go('home');
 </script></body></html>
